@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Sign In')}">
+    <title>Sign In | Prodesign</title>
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-brand">
+            <svg class="auth-logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="28" height="28" rx="4"/>
+                <line x1="2" y1="12" x2="30" y2="12"/>
+                <line x1="12" y1="2" x2="12" y2="30"/>
+                <circle cx="22" cy="22" r="4" stroke-width="1.5"/>
+            </svg>
+            <h1 class="auth-title">Prodesign</h1>
+            <p class="auth-subtitle">Enterprise Architectural CAD Platform</p>
+        </div>
+
+        <div class="auth-panel">
+            <h2 class="panel-title">Welcome back</h2>
+            <p class="panel-subtitle">Sign in to continue your design work</p>
+
+            <div class="flash flash-error" th:if="${loginError}" th:text="${loginError}"></div>
+            <div class="flash flash-success" th:if="${logoutSuccess}" th:text="${logoutSuccess}"></div>
+            <div class="flash flash-success" th:if="${registeredSuccess}" th:text="${registeredSuccess}"></div>
+
+            <form class="auth-form" action="/login" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="input-group">
+                    <label class="input-label" for="email">
+                        <span class="label-text">Email address</span>
+                        <span class="required-mark">*</span>
+                    </label>
+                    <input class="input-field"
+                           type="email"
+                           name="username"
+                           id="email"
+                           placeholder="you@company.com"
+                           required
+                           autocomplete="email"
+                           autofocus>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="password">
+                        <span class="label-text">Password</span>
+                        <span class="required-mark">*</span>
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input class="input-field input-with-icon"
+                               type="password"
+                               name="password"
+                               id="password"
+                               placeholder="Enter your password"
+                               required
+                               autocomplete="current-password">
+                        <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                            <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block">
+                    Sign In
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+
+                <div class="auth-divider">
+                    <span>New to Prodesign?</span>
+                </div>
+
+                <a href="/signup" class="btn-secondary btn-block">
+                    Create an Account
+                </a>
+            </form>
+        </div>
+
+        <footer class="auth-footer">
+            <span class="footer-text">Enterprise-grade CAD collaboration</span>
+            <span class="footer-dot">&bull;</span>
+            <span class="footer-text">Built for precision</span>
+        </footer>
+    </div>
+
+    <script th:src="@{/js/auth.js}"></script>
+</body>
+</html>
