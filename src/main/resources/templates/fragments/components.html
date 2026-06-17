@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Components</title>
+</head>
+<body>
+
+<section th:fragment="input-group(label, name, type, placeholder, required, value, autocomplete)" class="input-group">
+    <label class="input-label" th:for="${name}">
+        <span th:text="${label}">Label</span>
+        <span th:if="${required}" class="required-mark">*</span>
+    </label>
+    <input class="input-field"
+           th:type="${type ?: 'text'}"
+           th:name="${name}"
+           th:id="${name}"
+           th:placeholder="${placeholder}"
+           th:required="${required}"
+           th:value="${value}"
+           th:autocomplete="${autocomplete}">
+</section>
+
+<section th:fragment="select-group(label, name, options, required, selected)" class="input-group">
+    <label class="input-label" th:for="${name}">
+        <span th:text="${label}">Label</span>
+        <span th:if="${required}" class="required-mark">*</span>
+    </label>
+    <select class="input-select" th:name="${name}" th:id="${name}" th:required="${required}">
+        <option th:each="opt : ${options}"
+                th:value="${opt.value}"
+                th:text="${opt.label}"
+                th:selected="${opt.value == selected}"></option>
+    </select>
+</section>
+
+<section th:fragment="textarea-group(label, name, placeholder, required, value, rows)" class="input-group">
+    <label class="input-label" th:for="${name}">
+        <span th:text="${label}">Label</span>
+        <span th:if="${required}" class="required-mark">*</span>
+    </label>
+    <textarea class="input-textarea"
+              th:name="${name}"
+              th:id="${name}"
+              th:placeholder="${placeholder}"
+              th:required="${required}"
+              th:rows="${rows ?: 4}"
+              th:text="${value}"></textarea>
+</section>
+
+</body>
+</html>

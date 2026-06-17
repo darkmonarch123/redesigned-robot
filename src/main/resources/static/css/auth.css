@@ -1,0 +1,126 @@
+/**
+ * Prodesign CAD - Auth Page Styles
+ */
+
+/* ============ Auth Page ============ */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-canvas);
+    padding: var(--space-6);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: var(--space-8);
+    animation: brandEntry 600ms var(--ease-spring);
+}
+
+@keyframes brandEntry {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-logo {
+    width: 56px;
+    height: 56px;
+    color: var(--color-accent-primary);
+    margin-bottom: var(--space-4);
+}
+
+.auth-title {
+    font-size: var(--text-3xl);
+    color: var(--color-ink);
+    margin-bottom: var(--space-2);
+}
+
+.auth-subtitle {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    letter-spacing: 0.02em;
+}
+
+.auth-panel {
+    width: 100%;
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-8);
+    animation: panelEntry 420ms var(--ease-spring) 100ms both;
+    transform: translateZ(0);
+    will-change: transform, opacity;
+}
+
+@keyframes panelEntry {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel-title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+}
+
+.panel-subtitle {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    margin-bottom: var(--space-6);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: var(--space-6) 0;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-stroke);
+}
+
+.auth-footer {
+    margin-top: var(--space-8);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+.footer-dot {
+    font-size: 8px;
+}

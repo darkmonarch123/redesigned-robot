@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Create Account')}">
+    <title>Create Account | Prodesign</title>
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-brand">
+            <svg class="auth-logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="28" height="28" rx="4"/>
+                <line x1="2" y1="12" x2="30" y2="12"/>
+                <line x1="12" y1="2" x2="12" y2="30"/>
+                <circle cx="22" cy="22" r="4" stroke-width="1.5"/>
+            </svg>
+            <h1 class="auth-title">Prodesign</h1>
+            <p class="auth-subtitle">Enterprise Architectural CAD Platform</p>
+        </div>
+
+        <div class="auth-panel">
+            <h2 class="panel-title">Create your account</h2>
+            <p class="panel-subtitle">Join thousands of professionals building with precision</p>
+
+            <div class="flash flash-error" th:if="${signupError}" th:text="${signupError}"></div>
+
+            <form class="auth-form" action="/signup" method="post" id="signupForm">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="input-group">
+                    <label class="input-label" for="email">
+                        <span class="label-text">Email address</span>
+                        <span class="required-mark">*</span>
+                    </label>
+                    <input class="input-field"
+                           type="email"
+                           name="email"
+                           id="email"
+                           placeholder="you@company.com"
+                           required
+                           autocomplete="email"
+                           th:value="${signupEmail}"
+                           autofocus>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group half">
+                        <label class="input-label" for="firstName">
+                            <span class="label-text">First name</span>
+                            <span class="required-mark">*</span>
+                        </label>
+                        <input class="input-field"
+                               type="text"
+                               name="firstName"
+                               id="firstName"
+                               placeholder="John"
+                               required
+                               autocomplete="given-name"
+                               th:value="${signupFirstName}">
+                    </div>
+
+                    <div class="input-group half">
+                        <label class="input-label" for="lastName">
+                            <span class="label-text">Last name</span>
+                            <span class="required-mark">*</span>
+                        </label>
+                        <input class="input-field"
+                               type="text"
+                               name="lastName"
+                               id="lastName"
+                               placeholder="Smith"
+                               required
+                               autocomplete="family-name"
+                               th:value="${signupLastName}">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="password">
+                        <span class="label-text">Password</span>
+                        <span class="required-mark">*</span>
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input class="input-field input-with-icon"
+                               type="password"
+                               name="password"
+                               id="password"
+                               placeholder="Create a secure password"
+                               required
+                               autocomplete="new-password">
+                        <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                            <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="password-rules" id="passwordRules">
+                    <div class="rule-item" data-rule="length">
+                        <svg class="rule-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span class="rule-text">At least 8 characters</span>
+                    </div>
+                    <div class="rule-item" data-rule="upper">
+                        <svg class="rule-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span class="rule-text">One uppercase letter</span>
+                    </div>
+                    <div class="rule-item" data-rule="lower">
+                        <svg class="rule-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span class="rule-text">One lowercase letter</span>
+                    </div>
+                    <div class="rule-item" data-rule="number">
+                        <svg class="rule-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span class="rule-text">One number</span>
+                    </div>
+                    <div class="rule-item" data-rule="special">
+                        <svg class="rule-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span class="rule-text">One special character (!@#$%^&*)</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="confirmPassword">
+                        <span class="label-text">Confirm password</span>
+                        <span class="required-mark">*</span>
+                    </label>
+                    <input class="input-field"
+                           type="password"
+                           name="confirmPassword"
+                           id="confirmPassword"
+                           placeholder="Re-enter your password"
+                           required
+                           autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn-primary btn-block" id="submitBtn" disabled>
+                    Create Account
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <polyline points="5 12 12 19 19 12"/>
+                    </svg>
+                </button>
+
+                <div class="auth-divider">
+                    <span>Already have an account?</span>
+                </div>
+
+                <a href="/login" class="btn-secondary btn-block">
+                    Sign In Instead
+                </a>
+            </form>
+        </div>
+
+        <footer class="auth-footer">
+            <span class="footer-text">Enterprise-grade CAD collaboration</span>
+            <span class="footer-dot">&bull;</span>
+            <span class="footer-text">Built for precision</span>
+        </footer>
+    </div>
+
+    <script th:src="@{/js/auth.js}"></script>
+    <script th:src="@{/js/signup.js}"></script>
+</body>
+</html>
